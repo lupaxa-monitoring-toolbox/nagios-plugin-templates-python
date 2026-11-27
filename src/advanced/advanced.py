@@ -34,27 +34,10 @@ def main(options: argparse.Namespace) -> NoReturn:
 
 def process_arguments() -> NoReturn:
     """Read warning and critical levels, then run the check."""
-    parser = argparse.ArgumentParser(
-        add_help=False,
-        formatter_class=argparse.ArgumentDefaultsHelpFormatter,
-    )
+    parser = argparse.ArgumentParser(add_help=False, formatter_class=argparse.ArgumentDefaultsHelpFormatter)
 
-    parser.add_argument(
-        "-c",
-        "--critical",
-        help="Critical level",
-        type=float,
-        dest="critical_level",
-        default=90,
-    )
-    parser.add_argument(
-        "-w",
-        "--warning",
-        help="Warning level",
-        type=float,
-        dest="warning_level",
-        default=75,
-    )
+    parser.add_argument("-c", "--critical", help="Critical level", type=float, dest="critical_level", default=90)
+    parser.add_argument("-w", "--warning", help="Warning level", type=float, dest="warning_level", default=75)
 
     options = parser.parse_args()
 

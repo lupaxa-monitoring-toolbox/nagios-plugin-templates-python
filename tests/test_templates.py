@@ -20,12 +20,7 @@ PREFIXES = {
 
 def _run(script: Path, *args: str) -> subprocess.CompletedProcess[str]:
     """Run a template script and capture its text output."""
-    return subprocess.run(
-        [sys.executable, str(script), *args],
-        check=False,
-        capture_output=True,
-        text=True,
-    )
+    return subprocess.run([sys.executable, str(script), *args], check=False, capture_output=True, text=True)
 
 
 def _assert_sample_check(result: subprocess.CompletedProcess[str]) -> None:
